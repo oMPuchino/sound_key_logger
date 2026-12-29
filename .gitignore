@@ -1,0 +1,22 @@
+# Local push notes, never published
+PUSH_INSTRUCTIONS.md
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw recordings are large and stay local
+*.wav
+data/dataset_rnn/
+
+# Keras-Tuner search output
+results/tuner/
+
+# Only the final models in models/ are versioned; retrained ones stay local
+models/*.h5
+!models/modelo_actual_cnn.h5
+!models/modelo_kad_binario.h5
+!models/modelo_especialista_espacio.h5
+!models/meta_modelo_final.h5
+!models/modelo_experto_*.h5

@@ -1,0 +1,14 @@
+# Tested with Python 3.9-3.11 (TensorFlow 2.x)
+numpy
+pandas
+scipy
+scikit-learn
+librosa
+soundfile
+sounddevice
+pynput
+tensorflow>=2.10,<2.16
+keras-tuner
+matplotlib
+seaborn
+visualkeras  # only for tools/render_model.py
