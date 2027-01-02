@@ -81,8 +81,8 @@ Random guessing would give 5 % (top-1) and 15 % (top-3).
 | One-vs-rest, one CNN per key | 12.4 % ± 3.3 | 32.5 % ± 4.8 |
 | ECOC, 20 key groups | 12.1 % ± 3.3 | 28.8 % ± 4.6 |
 
-Intervals are 95 %. The single CNN and the stacking ensemble are statistically
-tied, so we kept the single CNN: it is six times cheaper to run.
+Intervals are 95 %. The stacking ensemble is better than the single CNN at top-1,
+but they are tied at top-3. We kept the single CNN: it is about six times cheaper to run.
 
 ![Architecture comparison](results/architecture_comparison.png)
 
