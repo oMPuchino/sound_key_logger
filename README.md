@@ -62,16 +62,49 @@ compare these architectures on the same held-out recordings (per key and per wor
 
 ## Results
 
-<!-- TODO: fill in with the figures from the final report -->
+**Dataset.** Recorded by the team with a microphone about 20 cm from a mechanical
+keyboard (optical switches), with normal background noise: 5,289 labelled
+keystrokes for 20 classes, undersampled to 150 per class for training, plus a
+separate set of recorded words for the final test.
 
-- **End-to-end test** (`eval/evaluate_end_to_end.py`): 50 recordings of words that
-  were never used for training. The metric is character similarity between the
-  typed word and the reconstructed one (`difflib`), with a 95 % confidence interval
-  and a two-proportion z-test against the single-CNN baseline.
-- `results/matriz_confusion_cnn.png` is computed on recording 3, which was also part
-  of the training data, so it shows which keys the model confuses, **not** the
-  test accuracy.
+**Keystroke detector (KAD).** 96.4 % accuracy separating keystrokes from
+background noise.
 
+**Key classification on unseen recordings.** This is the honest number: 372 real
+keystrokes from the validation recordings, which no model saw during training.
+Random guessing would give 5 % (top-1) and 15 % (top-3).
+
+| Architecture | Top-1 (exact key) | Top-3 (key among the 3 best guesses) |
+|---|---|---|
+| Single tuned CNN | 21.0 % ± 4.1 | 38.4 % ± 4.9 |
+| Stacking, 5 CNNs + meta-model | 28.8 % ± 4.6 | 37.6 % ± 4.9 |
+| One-vs-rest, one CNN per key | 12.4 % ± 3.3 | 32.5 % ± 4.8 |
+| ECOC, 20 key groups | 12.1 % ± 3.3 | 28.8 % ± 4.6 |
+
+Intervals are 95 %. The single CNN and the stacking ensemble are statistically
+tied, so we kept the single CNN: it is six times cheaper to run.
+
+![Architecture comparison](results/architecture_comparison.png)
+
+On a random 20 % split of the training recordings the single CNN reaches 78 %,
+and `results/matriz_confusion_cnn.png` also uses training data. Both numbers are
+much higher than the unseen-recording result above: the model learns the
+recording session as well as the keys. This gap was one of the main lessons of
+the project.
+
+**What made the difference.**
+- Early models scored about 10 % on new recordings because they learnt how loud
+  each key sounded from a fixed microphone position. Normalising each Mel
+  spectrogram fixed this.
+- Class weighting made rare keys accurate and common keys poor, so we balanced
+  the classes by undersampling instead.
+- Detecting keystrokes with plain onset detection failed, so we trained the
+  separate KAD model.
+
+**Is the attack realistic?** Not with this setup. It would need much larger
+datasets, better recordings and bigger models. Simple defences work: quiet keys
+or O-rings, sound-absorbing surfaces, background noise, and typing at an
+irregular rhythm.
 ## How to run
 
 ```bash
